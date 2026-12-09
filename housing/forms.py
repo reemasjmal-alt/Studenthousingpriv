@@ -2,7 +2,6 @@
 from django import forms
 from .models import HousingListing
 
-
 class HousingListingForm(forms.ModelForm):
 
     class Meta:
