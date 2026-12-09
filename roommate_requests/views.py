@@ -3,7 +3,7 @@ from django.shortcuts import get_object_or_404, redirect, render
 from django.contrib.auth.decorators import login_required
 from django.contrib import messages
 from django.contrib.auth.models import User
-
+from django.views.decorators.http import require_POST
 from .models import RoommateRequest
 from housing.models import HousingListing
 
@@ -81,3 +81,51 @@ def sent_requests(request):
     return render(request, 'roommate_requests/sent_requests.html', {
         'requests': requests
     })
+@login_required
+@require_POST
+def accept_request(request, request_id):
+    roommate_request = get_object_or_404(
+        RoommateRequest,
+        id=request_id,
+        receiver=request.user
+    )
+
+    updated = RoommateRequest.objects.filter(
+        id=roommate_request.id,
+        status='pending'
+    ).update(status='accepted')
+
+    if updated:
+        messages.success(
+            request,
+            'Roommate request accepted successfully!'
+        )
+    else:
+        messages.error(request, 'Request already answered.')
+
+    return redirect('received_requests')
+
+
+@login_required
+@require_POST
+def reject_request(request, request_id):
+    roommate_request = get_object_or_404(
+        RoommateRequest,
+        id=request_id,
+        receiver=request.user
+    )
+
+    updated = RoommateRequest.objects.filter(
+        id=roommate_request.id,
+        status='pending'
+    ).update(status='rejected')
+
+    if updated:
+        messages.success(
+            request,
+            'Roommate request rejected successfully!'
+        )
+    else:
+        messages.error(request, 'Request already answered.')
+
+    return redirect('received_requests')
