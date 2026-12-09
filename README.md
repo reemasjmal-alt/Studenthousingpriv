@@ -60,7 +60,7 @@ A web application designed to help university students find suitable housing, fi
 - Joory Hussain Al-Qahtani: Housing Management.
 - Jana Mubarak Aldossary: Roommate Matching.
 - Rawan Omar Alghamdi: Database & Integration.
-- Raneem Abdullah Alnuaim: Frontend & UI.
+- Raneem Abdullah Al-nuaim: Frontend & UI.
 - Remas Jamal Alsubait :Roommate Requests & Testing
 
 ## Course Information
