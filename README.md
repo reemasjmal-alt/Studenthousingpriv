@@ -2,6 +2,7 @@
 
 A web application designed to help university students find suitable housing, find compatible roommates, and send roommate requests in one platform.
 
+
 ## Main Features
 
 - Student registration and authentication.
