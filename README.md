@@ -14,7 +14,7 @@ A web application designed to help university students find suitable housing, fi
 
 ## Project Structure
 
-- `accounts/`: Student registration, authentication, and profile management.
+- `accounts/`: Student registration, authentication, and profile management.   
 - `config/`: Django project settings and URL configuration.
 - `housing/`: Housing listings and search functionality.
 - `roommates/`: Roommate profiles and matching functionality.
@@ -22,6 +22,8 @@ A web application designed to help university students find suitable housing, fi
 - `static/images/`: Website images.
 - `templates/`: Website user interfaces.
 - `manage.py`: Django project management.
+
+
 
 ## Technologies Used
 
@@ -59,7 +61,7 @@ A web application designed to help university students find suitable housing, fi
 
 - Ghala Abdullatif Alzahrani: Accounts & Authentication.
 - Joory Hussain Al-Qahtani: Housing Management.
-- Jana Mubarak Aldossary: Roommate Matching.
+- Jana Mubarak M Aldossary: Roommate Matching.
 - Rawan Omar Alghamdi: Database & Integration.
 - Raneem Abdullah Al-nuaim: Frontend & UI.
 - Remas Jamal Alsubait :Roommate Requests & Testing
