@@ -149,11 +149,20 @@ h1 {
                     {{ match.percentage|floatformat:0 }}% Compatible
                 </div>
 
-                <a
-                    href="{% url 'send_request' match.profile.student.id %}"
-                    class="send-button">
-                    Send Request
-                </a>
+                {% for listing in match.listings %}
+    <form method="POST"
+          action="{% url 'send_request' match.profile.student.id listing.id %}">
+        {% csrf_token %}
+
+        <p>Housing: {{ listing.location }}</p>
+
+        <button type="submit" class="send-button">
+            Send Request
+        </button>
+    </form>
+{% empty %}
+    <p>No housing available for this student.</p>
+{% endfor %}
 
             </div>
 

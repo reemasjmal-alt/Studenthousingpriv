@@ -2,7 +2,7 @@
 
 from django.shortcuts import render
 from django.contrib.auth.decorators import login_required
-
+from housing.models import HousingListing
 from .models import RoommateProfile
 from .forms import RoommateProfileForm
 
@@ -73,10 +73,13 @@ def roommate_matches(request):
         percentage = (score / 4) * 100
 
         if percentage >= 50:
-            matches.append({
-                'profile': profile,
-                'percentage': percentage,
-            })
+          matches.append({
+        'profile': profile,
+        'percentage': percentage,
+        'listings': HousingListing.objects.filter(
+            added_by=profile.student
+        ),
+    })
 
     matches.sort(
         key=lambda match: match['percentage'],
