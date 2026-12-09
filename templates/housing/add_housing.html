@@ -1,0 +1,191 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Housing</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Georgia, serif;
+            background: linear-gradient(135deg, #eee8ff, #d9c9f5);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 30px;
+        }
+
+        input[type="number"]::-webkit-inner-spin-button,
+        input[type="number"]::-webkit-outer-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+
+        input[type="number"] {
+            -moz-appearance: textfield;
+            appearance: textfield;
+            direction: ltr;
+            text-align: left;
+            font-family: Arial, sans-serif;
+            font-variant-numeric: lining-nums;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.90);
+            width: 100%;
+            max-width: 550px;
+            padding: 35px;
+            border-radius: 25px;
+            box-shadow: 0 15px 45px rgba(65, 35, 75, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+        }
+
+        h1 {
+            color: #57365f;
+            text-align: center;
+            margin-bottom: 10px;
+            font-size: 32px;
+        }
+
+        .subtitle {
+            color: #55465b;
+            text-align: center;
+            margin-bottom: 25px;
+            line-height: 1.6;
+        }
+
+        label {
+            display: block;
+            margin: 15px 0 7px;
+            color: #57365f;
+            font-weight: bold;
+        }
+
+        input, textarea, select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #d5c9e8;
+            border-radius: 10px;
+            font-size: 15px;
+            font-family: Arial, sans-serif;
+            background: white;
+        }
+
+        input:focus, textarea:focus, select:focus {
+            outline: none;
+            border-color: #704477;
+            box-shadow: 0 0 5px rgba(112, 68, 119, 0.2);
+        }
+
+        .section-title {
+            color: #704477;
+            margin-top: 28px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #e5dced;
+            font-size: 20px;
+        }
+
+        button {
+            width: 100%;
+            padding: 15px;
+            margin-top: 25px;
+            background: #704477;
+            color: white;
+            border: none;
+            border-radius: 35px;
+            font-size: 17px;
+            font-family: Georgia, serif;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #51305c;
+            transform: translateY(-3px);
+        }
+
+        .back {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+            color: #704477;
+            text-decoration: none;
+        }
+
+        .back:hover {
+            color: #51305c;
+            text-decoration: underline;
+        }
+
+        .errors {
+            color: #c0392b;
+            margin-bottom: 15px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Add Housing</h1>
+
+        <p class="subtitle">
+            Share your housing details with other students.
+        </p>
+
+        {% if form.errors %}
+            <div class="errors">
+                {{ form.errors }}
+            </div>
+        {% endif %}
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <label for="{{ form.location.id_for_label }}">Neighborhood</label>
+            {{ form.location }}
+
+            <label for="{{ form.price.id_for_label }}">Monthly Price (SAR)</label>
+            {{ form.price }}
+
+            <label for="{{ form.number_of_occupants.id_for_label }}">Number of Occupants</label>
+            {{ form.number_of_occupants }}
+
+            <label for="{{ form.details.id_for_label }}">Housing Details</label>
+            {{ form.details }}
+
+            <h2 class="section-title">Roommate Preferences</h2>
+
+            <label for="{{ form.lifestyle.id_for_label }}">Lifestyle</label>
+            {{ form.lifestyle }}
+
+            <label for="{{ form.study_habits.id_for_label }}">Study Habits</label>
+            {{ form.study_habits }}
+
+            <label for="{{ form.cleanliness.id_for_label }}">Cleanliness</label>
+            {{ form.cleanliness }}
+
+            <label for="{{ form.preferred_living_environment.id_for_label }}">
+                Preferred Living Environment
+            </label>
+            {{ form.preferred_living_environment }}
+
+            <button type="submit">Add Housing</button>
+        </form>
+
+        <a href="{% url 'housing_list' %}" class="back">
+            Back to Housing List
+        </a>
+
+    </div>
+
+</body>
+</html>

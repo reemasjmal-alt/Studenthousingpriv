@@ -1,0 +1,148 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Select Housing</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 40px 20px;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #eee8ff, #d9c9f5);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: auto;
+        }
+
+        h1 {
+            color: #704477;
+            text-align: center;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #777;
+            margin-bottom: 30px;
+        }
+
+        .housing-card {
+            background: white;
+            padding: 25px;
+            border-radius: 13px;
+            margin-bottom: 18px;
+            box-shadow: 0 5px 15px rgba(70,40,110,.08);
+        }
+
+        .housing-card h2 {
+            color: #704477;
+            margin-top: 0;
+        }
+
+        .select-button {
+            background: #704477;
+            color: white;
+            border: none;
+            padding: 12px 22px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 15px;
+            margin-top: 12px;
+        }
+
+        .select-button:hover {
+            background: #51305c;
+        }
+
+        .empty {
+            background: white;
+            padding: 30px;
+            text-align: center;
+            border-radius: 12px;
+            color: #777;
+        }
+
+        .back {
+            display: block;
+            text-align: center;
+            margin-top: 25px;
+            color: #704477;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Select Housing</h1>
+
+    <p class="subtitle">
+        Choose a housing listing to send a roommate request to
+        {{ receiver.username }}.
+    </p>
+
+    {% for listing in listings %}
+
+        <div class="housing-card">
+
+            <h2>{{ listing.location }}</h2>
+
+            <p>
+                <strong>Price:</strong>
+                {{ listing.price }}
+            </p>
+
+            <p>
+                <strong>Number of Occupants:</strong>
+                {{ listing.number_of_occupants }}
+            </p>
+
+            <p>
+                <strong>Details:</strong>
+                {{ listing.details }}
+            </p>
+
+            <form method="POST">
+                {% csrf_token %}
+
+                <input
+                    type="hidden"
+                    name="housing_listing"
+                    value="{{ listing.id }}"
+                >
+
+                <button type="submit" class="select-button">
+                    Select This Housing
+                </button>
+            </form>
+
+        </div>
+
+    {% empty %}
+
+        <div class="empty">
+            <h3>No Housing Available</h3>
+            <p>There are currently no housing listings to select.</p>
+        </div>
+
+    {% endfor %}
+
+    <a href="{% url 'roommate_matches' %}" class="back">
+        Back to Roommate Matches
+    </a>
+
+</div>
+
+</body>
+</html>

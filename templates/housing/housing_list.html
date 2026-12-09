@@ -1,0 +1,264 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Available Housing</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #eee8ff, #d9c9f5);
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        /* Remove number input arrows */
+        input[type="number"]::-webkit-inner-spin-button,
+        input[type="number"]::-webkit-outer-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+
+        input[type="number"] {
+            -moz-appearance: textfield;
+            appearance: textfield;
+            direction: ltr;
+            text-align: left;
+            unicode-bidi: plaintext;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: auto;
+        }
+
+        h1 {
+            color: #704477;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #777;
+            margin-bottom: 30px;
+        }
+
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 25px;
+        }
+
+        .top-bar h2 {
+            color: #704477;
+        }
+
+        .add-button {
+            background: #704477;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            transition: background 0.2s;
+        }
+
+        .add-button:hover {
+            background: #51305c;
+        }
+
+        .search-box {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        input {
+            flex: 1;
+            min-width: 150px;
+            padding: 12px;
+            border: 1px solid #d5c9e8;
+            border-radius: 8px;
+            font-size: 14px;
+            color: #333;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #704477;
+        }
+
+        button {
+            background: #704477;
+            color: white;
+            border: none;
+            padding: 12px 22px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        button:hover {
+            background: #51305c;
+        }
+
+        .housing-card {
+            background: white;
+            padding: 25px;
+            border-radius: 13px;
+            margin-bottom: 18px;
+            box-shadow: 0 5px 15px rgba(70, 40, 110, 0.08);
+        }
+
+        .housing-card h2 {
+            color: #704477;
+            margin-top: 0;
+        }
+
+        .housing-card p {
+            color: #555;
+            line-height: 1.6;
+        }
+
+        .details-button {
+            display: inline-block;
+            background: #eee8ff;
+            color: #704477;
+            padding: 10px 16px;
+            border-radius: 7px;
+            text-decoration: none;
+            margin-top: 10px;
+            transition: background 0.2s;
+        }
+
+        .details-button:hover {
+            background: #d9c9f5;
+        }
+
+        .empty {
+            background: white;
+            padding: 30px;
+            text-align: center;
+            border-radius: 12px;
+            color: #777;
+        }
+
+        .back {
+            display: block;
+            text-align: center;
+            margin-top: 25px;
+            color: #704477;
+            text-decoration: none;
+        }
+
+        .back:hover {
+            color: #51305c;
+        }
+
+        @media (max-width: 600px) {
+            .top-bar {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .add-button {
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Available Housing</h1>
+    <p class="subtitle">Find suitable housing with other students.</p>
+
+    <div class="top-bar">
+        <h2>Housing Listings</h2>
+
+        <a href="{% url 'add_housing' %}" class="add-button">
+            + Add Housing
+        </a>
+    </div>
+
+    <form method="GET" class="search-box">
+
+        <input
+            type="text"
+            name="location"
+            placeholder="Search by location"
+            value="{{ location }}"
+        >
+
+        <input
+            type="number"
+            name="max_price"
+            placeholder="Maximum price"
+            min="0"
+            step="0.01"
+            value="{{ max_price }}"
+            lang="en"
+            dir="ltr"
+            inputmode="decimal"
+            style="direction: ltr; text-align: left;"
+        >
+
+        <button type="submit">Search</button>
+
+    </form>
+
+    {% for listing in listings %}
+
+        <div class="housing-card">
+
+            <h2>{{ listing.location }}</h2>
+
+            <p><strong>Price:</strong> {{ listing.price }}</p>
+
+            <p>
+                <strong>Number of Occupants:</strong>
+                {{ listing.number_of_occupants }}
+            </p>
+
+            <p>{{ listing.details|truncatewords:20 }}</p>
+
+            <a
+                href="{% url 'housing_detail' listing.pk %}"
+                class="details-button"
+            >
+                View Details
+            </a>
+
+        </div>
+
+    {% empty %}
+
+        <div class="empty">
+            <h3>No Housing Listings Found</h3>
+            <p>There are currently no available housing listings.</p>
+        </div>
+
+    {% endfor %}
+
+    <a href="{% url 'home' %}" class="back">Back to Home</a>
+
+</div>
+
+</body>
+</html>

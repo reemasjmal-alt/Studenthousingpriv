@@ -1,0 +1,154 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Roommate Profile</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #eee8ff, #d9c9f5);
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 650px;
+            margin: auto;
+            background: white;
+            padding: 35px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(70, 40, 110, 0.08);
+        }
+
+        h1 {
+            color: #704477;
+            text-align: center;
+            margin-top: 0;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #777;
+            margin-bottom: 30px;
+        }
+
+        label {
+            display: block;
+            color: #51305c;
+            font-weight: bold;
+            margin-bottom: 9px;
+        }
+
+        select {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 22px;
+            border: 1px solid #d5c9e8;
+            border-radius: 8px;
+            font-size: 15px;
+            background: white;
+        }
+
+        select:focus {
+            outline: none;
+            border-color: #704477;
+        }
+
+        button {
+            width: 100%;
+            background: #704477;
+            color: white;
+            border: none;
+            padding: 13px;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #51305c;
+        }
+
+        .success {
+            background: #e8f5e9;
+            color: #2e7d32;
+            padding: 12px;
+            border-radius: 8px;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .back {
+            display: block;
+            text-align: center;
+            margin-top: 22px;
+            color: #704477;
+            text-decoration: none;
+        }
+
+        .back:hover {
+            color: #51305c;
+        }
+
+        .errorlist {
+            color: #c62828;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Roommate Profile</h1>
+
+    <p class="subtitle">
+        Tell us about your lifestyle and living preferences.
+    </p>
+
+    {% if success %}
+        <div class="success">
+            Your roommate profile has been saved successfully!
+        </div>
+    {% endif %}
+
+    <form method="POST">
+        {% csrf_token %}
+
+        {{ form.non_field_errors }}
+
+        <label for="{{ form.lifestyle.id_for_label }}">Lifestyle</label>
+        {{ form.lifestyle }}
+        {{ form.lifestyle.errors }}
+
+        <label for="{{ form.study_habits.id_for_label }}">Study Habits</label>
+        {{ form.study_habits }}
+        {{ form.study_habits.errors }}
+
+        <label for="{{ form.cleanliness.id_for_label }}">Cleanliness</label>
+        {{ form.cleanliness }}
+        {{ form.cleanliness.errors }}
+
+        <label for="{{ form.preferred_living_environment.id_for_label }}">
+            Preferred Living Environment
+        </label>
+        {{ form.preferred_living_environment }}
+        {{ form.preferred_living_environment.errors }}
+
+        <button type="submit">Save Profile</button>
+    </form>
+
+    <a href="{% url 'home' %}" class="back">Back to Home</a>
+
+</div>
+
+</body>
+</html>

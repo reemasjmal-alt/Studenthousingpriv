@@ -1,0 +1,116 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Housing</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: Georgia, serif;
+            background:
+                linear-gradient(rgba(30, 20, 30, 0.20), rgba(30, 20, 30, 0.20)),
+                url("{% static 'images/student_room.png' %}");
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            padding: 20px;
+        }
+
+        .welcome-card {
+            width: 100%;
+            max-width: 750px;
+            padding: 65px 35px;
+            text-align: center;
+            background: rgba(255, 255, 255, 0.78);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            border-radius: 25px;
+            box-shadow: 0 15px 45px rgba(65, 35, 75, 0.15);
+        }
+
+        h1 {
+            color: #57365f;
+            font-size: 42px;
+            margin-bottom: 25px;
+        }
+
+        p {
+            color: #55465b;
+            font-size: 20px;
+            line-height: 1.7;
+            margin-bottom: 35px;
+        }
+
+        .button {
+            display: inline-block;
+            background: #704477;
+            color: white;
+            text-decoration: none;
+            padding: 16px 38px;
+            border-radius: 35px;
+            font-size: 18px;
+            transition: 0.3s;
+            margin: 8px;
+        }
+
+        .button:hover {
+            background: #51305c;
+            transform: translateY(-3px);
+        }
+
+        @media (max-width: 600px) {
+            h1 { font-size: 30px; }
+            p { font-size: 17px; }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="welcome-card">
+
+        <h1>Welcome to Student Housing System</h1>
+
+        <p>Find your suitable housing and compatible roommate.</p>
+
+        {% if user.is_authenticated %}
+
+            <a href="{% url 'student_profile' %}" class="button">My Profile</a>
+
+            <a href="{% url 'roommate_profile' %}" class="button">Roommate Profile</a>
+
+            <a href="{% url 'housing_search' %}" class="button">Smart Housing Search</a>
+
+            <a href="{% url 'received_requests' %}" class="button">Received Requests</a>
+
+            <a href="{% url 'sent_requests' %}" class="button">Sent Requests</a>
+
+            <a href="{% url 'housing_list' %}" class="button">Browse Housing</a>
+
+            <a href="{% url 'add_housing' %}" class="button">Add Housing</a>
+
+            <a href="{% url 'logout' %}" class="button">Logout</a>
+
+        {% else %}
+
+            <a href="{% url 'register' %}" class="button">Create an Account</a>
+
+            <a href="{% url 'login' %}" class="button">Login</a>
+
+        {% endif %}
+
+    </div>
+</body>
+</html>

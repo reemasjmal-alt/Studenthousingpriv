@@ -1,0 +1,141 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Registration</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: Georgia, serif;
+            background: linear-gradient(135deg, #eee5f0, #d8c5df);
+            padding: 30px 15px;
+        }
+
+        .register-card {
+            width: 100%;
+            max-width: 550px;
+            padding: 40px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(65, 35, 75, 0.15);
+        }
+
+        h2 {
+            color: #57365f;
+            text-align: center;
+            font-size: 30px;
+            margin-bottom: 30px;
+        }
+
+        form p {
+            margin-bottom: 18px;
+            color: #55465b;
+            font-size: 16px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #d5c5da;
+            border-radius: 8px;
+            font-size: 15px;
+            outline: none;
+        }
+
+        input:focus {
+            border-color: #704477;
+            box-shadow: 0 0 5px rgba(112, 68, 119, 0.25);
+        }
+
+        .helptext {
+            display: block;
+            font-size: 12px;
+            color: #88778d;
+            margin-top: 6px;
+        }
+
+        ul.errorlist {
+            color: #c0392b;
+            font-size: 13px;
+            margin: 8px 0;
+            padding-left: 20px;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            margin-top: 12px;
+            background: #704477;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 17px;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #57365f;
+            transform: translateY(-2px);
+        }
+
+        .login-link {
+            text-align: center;
+            margin-top: 25px;
+            color: #55465b;
+            font-size: 15px;
+        }
+
+        a {
+            color: #704477;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="register-card">
+
+        <h2>Student Registration</h2>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            {{ form.as_p }}
+
+            <button type="submit">Create Account</button>
+        </form>
+
+        <div class="login-link">
+            Already have an account?
+            <a href="{% url 'login' %}">Login</a>
+        </div>
+
+    </div>
+
+</body>
+</html>
