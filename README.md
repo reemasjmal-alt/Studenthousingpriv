@@ -68,4 +68,4 @@ A web application designed to help university students find suitable housing, fi
 
 - Course: CSC 305 – Software Engineering
 - University: Imam Abdulrahman Bin Faisal University
-- Semester: 1 – 2026/2027
+- Semester: 1 – 2026/2027 
