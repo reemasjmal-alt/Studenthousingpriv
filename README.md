@@ -73,3 +73,6 @@ A web application designed to help university students find suitable housing, fi
 - Semester: 1 – 2026/2027
   
 
+
+## Team Contribution
+Joory Alqahtani - Project Contributor
